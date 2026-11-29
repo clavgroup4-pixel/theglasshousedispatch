@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Glasshouse Dispatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, enthusiastic editorial review
+   IDEA: a printed newsletter issue reviewing one part of Clavindish
+   PICTURE: one large illustration of the feature in the hero band
+   COLOUR and TYPE: Clavindish brand tones per title, serif/sans pairing
+   LAYOUT: masthead, hero band, long review, features, steps, verdict, signup, about */
+:root{color-scheme:light dark;--bg:light-dark(#f7f5ef,#0d1424);--ink:light-dark(#121a2e,#eef0f6);--main:light-dark(#14213d,#1c2b4d);--acc:light-dark(#c9a227,#e0bb45);--soft:light-dark(#ece6d4,#18223a);--on:#fff;--fh:'Playfair Display', Georgia, serif;--fb:Inter, system-ui, sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--fb);overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+h1,h2,h3,h4{font-family:var(--fh);line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:23px;margin-top:1.4em}h4{font-size:18px}
+a{color:inherit}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px)}
+.brand{font-family:var(--fh);font-size:22px;font-weight:700;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}nav a{text-decoration:none;padding:10px 0}nav a:hover{color:var(--acc)}
+.hero{background:radial-gradient(120% 90% at 85% 40%,color-mix(in srgb,var(--acc) 20%,var(--main)),var(--main) 60%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kicker{font-size:15px;color:var(--acc);font-weight:600;margin:0 0 14px}
+.stand{font-size:clamp(17px,1.6vw,19px);opacity:.9;max-width:60ch}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--acc);color:#111;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.review{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.review p{max-width:68ch}
+aside.box{background:var(--soft);padding:24px;border-radius:14px;align-self:start;position:sticky;top:90px}
+aside.box ul{margin:0 0 18px;padding-left:20px}aside.box li{margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--soft);border-radius:14px;padding:22px}.card p{margin:0;font-size:16px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.steps li{display:flex;gap:16px}.n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#111;display:grid;place-items:center;font-weight:700;font-family:var(--fh);font-size:20px}
+.steps p{margin:0;font-size:16px}
+.verdict{background:var(--soft)}.verdict blockquote{margin:0;font-family:var(--fh);font-size:clamp(21px,2.4vw,28px);line-height:1.35;max-width:46ch;border-left:5px solid var(--acc);padding-left:22px}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent);vertical-align:top}.nw{white-space:nowrap}
+.signup{background:var(--main);color:#fff}
+.signup form{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;max-width:560px}
+.signup input{flex:1 1 240px;min-height:48px;border-radius:999px;border:0;padding:0 20px;font:16px var(--fb)}
+.signup .msg{min-height:1.6em;margin-top:10px;font-weight:600;color:var(--acc)}
+.about{border-top:4px solid var(--acc)}.about p{max-width:70ch}
+.info .lead{max-width:70ch;font-size:18px}
+.ibgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 40px;margin-top:20px}
+.ib h3{font-size:20px;margin:0 0 .4em}.ib p{margin:0;max-width:62ch}
+.facts{margin:20px 0 28px;max-width:980px}.facts th{width:28%;font-weight:600;color:var(--acc)}
+.faq{margin-top:28px;max-width:900px}.faq details{border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;padding:12px 0;min-height:44px;list-style-position:outside}.faq summary:focus-visible{outline:3px solid var(--acc)}.faq details p{margin:0 0 14px;max-width:70ch}
+@media(max-width:600px){.facts th,.facts td{display:block;width:auto;border:0;padding:2px 0}.facts tr{display:block;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}}
+footer{padding:24px max(5vw,16px) 40px;font-size:14px;opacity:.85}.risk{max-width:90ch;font-size:14px}
+@media(max-width:820px){.hero .wrap,.review{grid-template-columns:minmax(0,1fr)}aside.box{position:static}.fig{min-height:260px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;opacity:.7}nav{gap:0 14px}}
+
+/* Broadsheet: centred masthead, ruled columns, square corners */
+header.top .wrap{flex-direction:column;justify-content:center;gap:4px;padding-top:18px}
+header.top{border-bottom:4px double var(--ink)}
+.brand{font-size:clamp(30px,4.6vw,46px);letter-spacing:-.01em}
+header.top nav{border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);width:100%;justify-content:center;gap:4px 28px}
+.dateline{text-align:center;font-size:13px;opacity:.7;margin:0}
+.hero{background:var(--bg);color:var(--ink)}
+.hero .kicker{color:var(--main);border-bottom:1px solid var(--ink);display:inline-block;padding-bottom:4px}
+:root[data-theme=dark] .hero .kicker{color:var(--acc)}
+.hero h1{font-size:clamp(36px,5.4vw,58px)}
+.hero .fig{background:var(--main);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--acc)}
+.btn{border-radius:0}
+.review article{columns:2 300px;column-gap:40px;column-rule:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.review article h3{break-after:avoid;margin-top:0;padding-top:.6em}.review article p{break-inside:avoid-column}
+.review{grid-template-columns:minmax(0,1fr)}
+aside.box{position:static;border-radius:0;background:transparent;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 40px}
+.card{border-radius:0;background:transparent;border-top:3px solid var(--ink);padding:16px 0 0}
+.verdict blockquote{border:0;padding:0;margin:0 auto;text-align:center;font-style:italic}.verdict h2,.verdict p{text-align:center}
+.signup{background:var(--ink);color:var(--bg)}.signup input{border-radius:0}
+
+
+/* Full-photo hero */
+.hero{background:linear-gradient(90deg,rgba(6,8,14,.86) 0%,rgba(6,8,14,.6) 45%,rgba(6,8,14,.15) 100%),url(hero.jpg) center/cover no-repeat!important;color:#fff!important;min-height:clamp(480px,72vh,740px);display:grid;align-items:center}
+.hero .wrap{grid-template-columns:minmax(0,1fr)!important;width:100%}
+.hero .wrap>div{max-width:640px}
+.hero h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.4)}
+.hero .stand{color:#fff;opacity:.92}
+.hero .kicker{color:var(--acc)!important;border-color:var(--acc)!important}
+@media(max-width:820px){.hero{background:linear-gradient(180deg,rgba(6,8,14,.55),rgba(6,8,14,.88)),url(hero.jpg) 60% center/cover no-repeat!important;min-height:520px}}
+
+
+.hero{border-bottom:6px solid var(--acc)}
+.hero .btn{color:#111}
+
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="#top">The Glasshouse Dispatch</a><p class="dateline">November 2026 · The weekly review of all-in-one money</p>
+<nav><a href="#review">Review</a><a href="#features">Features</a><a href="#guide">Guide</a><a href="#verdict">Verdict</a><a href="#subscribe">Subscribe</a></nav></div></header>
+<section class="band hero" id="top"><div class="wrap">
+<div><p class="kicker">Issue 01 · The review</p><h1>Clavindish turns six money apps into one master key</h1><p class="stand">We spent time with the Clavindish concept, a stand-alone fintech hub that puts your account, payments, pay later, property, crypto and shares behind a single login. Here&#x27;s why we think it&#x27;s one of the most ambitious ideas in British fintech right now.</p><a class="btn" href="#review">Read the review</a></div>
+</div></section>
+<section class="band" id="review"><div class="wrap review">
+<article><h3>The problem it solves</h3><p>Most of us run our money across a banking app, a separate trading app, a crypto exchange, a buy-now-pay-later account and, if we&#x27;re buying a home, a stack of emails from conveyancers. Every one has its own login, its own fees and its own waiting time. Money sits idle in the gaps. Clavindish&#x27;s answer is to make each of those services a tooth on one key, so they work together rather than side by side.</p><h3>How the Master Key idea works</h3><p>Clavindish calls itself a “financial Master key”, and the phrase earns its place. The services are designed to work in tandem: your shares or crypto can support a loan, a payment received through the card terminal can move straight into your account, and a pay-later purchase is managed in the same place you see your balance. The aim is simple and genuinely useful: funds that never stand still, and a clear path up your own financial ladder.</p><h3>Built for everyone, not one country</h3><p>A detail we liked: Clavindish isn&#x27;t boxed in by borders. Pay now supports domestic bank transfers by sort code and account number as well as international transfers using IBAN and BIC/SWIFT. For anyone who earns, spends or invests across countries, that matters.</p><h3>Cards that look the part</h3><p>Three cards round out the experience: a navy-and-gold digital card for instant use, a black-and-gold physical card for everyday spending and a burgundy-and-gold business card for merchants. It&#x27;s a premium touch that signals where the brand is aiming.</p></article>
+<aside class="box"><h4>What we like</h4><ul><li>A genuinely joined-up idea, not just a bundle of features</li><li>Domestic and international payments side by side</li><li>Borrowing against shares and crypto, presented clearly</li><li>Premium card design across personal and business</li></ul><h4>Who it&#x27;s for</h4><ul><li>People tired of switching between banking, trading and crypto apps</li><li>Investors who want their assets to work harder</li><li>Small businesses who want to take payments without new hardware, with card machine payments landing in their business account instantly and minimal transaction fees</li><li>Home buyers who want property paperwork closer to their money</li></ul></aside>
+</div></section>
+<section class="band" id="features"><div class="wrap"><h2>The features that stand out</h2><div class="grid"><div class="card"><h4>One-app account</h4><p>Balance, banking and transfers in a single view, with domestic and international options.</p></div><div class="card"><h4>Pay now and pay later</h4><p>Pay by bank instantly, or spread the cost Klarna-style, from the same app.</p></div><div class="card"><h4>Property tech</h4><p>Open-banking tools for conveyancing, exchange and property transactions.</p></div><div class="card"><h4>Crypto and shares</h4><p>Hold, grow and borrow against your crypto and investment shares.</p></div><div class="card"><h4>Card terminal</h4><p>Take payments by link, QR code or a Clavindish access code on a spare terminal.</p></div><div class="card"><h4>Three premium cards</h4><p>Digital, physical and business cards in navy, black and burgundy with gold.</p></div></div></div></section>
+<section class="band info" id="guide"><div class="wrap"><h2>The complete guide: every Clavindish service explained</h2><p class="lead">Here&#x27;s everything we know about each part of the Clavindish hub: what it does, how you&#x27;d use it and what to look out for.</p><div class="ibgrid"><div class="ib"><h3>The one-app account</h3><p>Your everyday base. You see your balance, make payments and manage the other Clavindish services from the same home screen, rather than switching between separate banking, investing and crypto apps.</p></div><div class="ib"><h3>Pay now</h3><p>Pay straight from your bank account. Domestic payments use a sort code and account number; international payments use IBAN and BIC/SWIFT, so the same app works whether you&#x27;re paying someone down the road or abroad.</p></div><div class="ib"><h3>Pay later</h3><p>A Klarna-style option for spreading the cost of purchases. Because it lives in the same app as your balance, upcoming repayments sit next to the money you have, which makes them easier to plan for.</p></div><div class="ib"><h3>Card machine payments for businesses</h3><p>Businesses can take payments with a payment link, a QR code, or by loading a Clavindish access code onto an unused card terminal they already own. Card machine payments land in the business account instantly, with minimal transaction fees.</p></div><div class="ib"><h3>Property tools</h3><p>Open-banking property technology designed for conveyancing, exchange and property transactions, so the money side of buying a home sits closer to where your money already is.</p></div><div class="ib"><h3>Crypto</h3><p>A Revolut-style crypto feature for holding digital assets inside the hub. Clavindish also plans to let you take a loan against your crypto and use crypto towards buying property.</p></div><div class="ib"><h3>Investment shares</h3><p>Shares held through Clavindish are designed to work harder: you can borrow against them, leverage them or offset them, in the same way as crypto.</p></div><div class="ib"><h3>The cards</h3><p>Three cards: a navy-and-gold digital card for instant use, a black-and-gold physical card for everyday spending, and a burgundy-and-gold card for businesses.</p></div></div><div class="faq"><details><summary>What will it cost?</summary><p>Clavindish says it is aiming for rates and fees below the market average across its services. Exact fees, interest rates, borrowing limits and eligibility rules have not been published yet and will be confirmed at launch.</p></details><details><summary>Is Clavindish regulated?</summary><p>Clavindish is working towards having its services covered by the FCA through a partner, principal-firm arrangement rather than holding its own licence. Check the regulatory status shown at sign-up before using any product.</p></details><details><summary>Can I use it outside the UK?</summary><p>Clavindish is designed for everyone, not one country. International transfers are supported using IBAN and BIC/SWIFT, and the company has plans in the United States.</p></details><details><summary>How do I find out more?</summary><p>Visit clavindishgroup.com, subscribe to the newsletter, or email info@clavindishgroup.com.</p></details></div></div></section>
+
+<section class="band"><div class="wrap"><h2>How it works</h2><ol class="steps"><li><span class="n">1</span><div><h4>Open one account</h4><p>Sign up once and see every Clavindish service from the same home screen.</p></div></li><li><span class="n">2</span><div><h4>Switch on what you need</h4><p>Use banking day to day, add pay later, investing or the merchant terminal when it suits you.</p></div></li><li><span class="n">3</span><div><h4>Let the services work together</h4><p>Payments, investments and borrowing connect, so money keeps moving towards your goals.</p></div></li></ol></div></section>
+<section class="band verdict" id="verdict"><div class="wrap"><h2>Our verdict</h2><blockquote>Clavindish is the most complete answer we&#x27;ve seen to app overload. Instead of asking you to juggle six providers, it hands you one key and lets the services cooperate. For anyone who wants their everyday money and their long-term ambitions in the same place, it&#x27;s well worth watching.</blockquote><p style="margin-top:24px"><a class="btn" href="https://clavindishgroup.com">Discover Clavindish</a></p></div></section>
+<section class="band signup" id="subscribe"><div class="wrap"><h2>Get the next issue</h2><p>The weekly review of all-in-one money, delivered to your inbox.</p>
+<form id="f" novalidate><label for="em" class="sr" style="position:absolute;left:-9999px">Email address</label><input id="em" type="email" placeholder="Your email address" required autocomplete="email"><button class="btn" type="submit">Subscribe</button></form><p class="msg" id="msg" aria-live="polite"></p></div></section>
+
+<footer><div class="wrap"><p class="risk">Capital at risk. The value of shares and cryptoassets can go down as well as up, and you may get back less than you put in. Cryptoassets are high risk and largely unregulated. Borrowing against assets can mean losing them if their value falls. Pay-later products are credit: missed payments can affect your credit score. This site describes the Clavindish service and is not personal financial advice.</p><p class="pub">A publication for Clavindish &middot; <a href="https://clavindishgroup.com">clavindishgroup.com</a></p><p>&copy; 2026 The Glasshouse Dispatch</p></div></footer>
+<script>{const f=document.getElementById('f'),m=document.getElementById('msg'),em=document.getElementById('em');f.addEventListener('submit',ev=>{ev.preventDefault();if(!em.value||!em.checkValidity()){m.textContent='Please enter a valid email address.';return}m.textContent='Thanks, you\u2019re on the list for the next issue.';f.reset()})}</script>
+</body></html>
